@@ -12,7 +12,7 @@ export default defineConfig({
   workers: env.isCI ? 4 : 3,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [['list'],
-  ['']
+  ['./src/reporter/allure-reporter.ts', { resultsDir: './allure-results', suiteTitle: true }]
   ],
   timeout: 60000, // Set the global timeout for each test to 60 seconds
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
