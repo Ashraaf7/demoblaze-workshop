@@ -2,6 +2,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { NavBar } from "./nav-bar";
 import type { UserCredentials } from "../../api/models";
 import { handleDialog } from "../../utils/dialog";
+import { step } from "../../utils/step";
 
 export class SignUpComponent {
 
@@ -22,6 +23,7 @@ export class SignUpComponent {
         this.signUpButton = page.getByRole('button', { name: 'Sign up' });
     }
 
+    @step((credentials: UserCredentials) => `Complete Sign Up for User "${credentials.username}"`)
     async signUp(credentials: UserCredentials) {
         await this.usernameInput.fill(credentials.username);
         await this.passwordInput.fill(credentials.password);
@@ -31,6 +33,7 @@ export class SignUpComponent {
         expect(dialogMessage).toBe('Sign up successful.');
     }
 
+    @step((credentials: UserCredentials) => `Verify Sign Up Fails for Existing User "${credentials.username}"`)
     async verifySignUpFailure(credentials: UserCredentials) {
         await this.usernameInput.fill(credentials.username);
         await this.passwordInput.fill(credentials.password);

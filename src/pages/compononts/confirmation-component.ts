@@ -2,6 +2,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { NavBar } from "./nav-bar";
 import { handleDialog } from "../../utils/dialog";
 import type { PlaceOrderData } from "../../api/models";
+import { step } from "../../utils/step";
 
 export class ConfirmationComponent {
 
@@ -27,11 +28,13 @@ export class ConfirmationComponent {
     }
 
     //actions for the confirmation component can be added here
+    @step('Close Order Confirmation')
     async clickOkButton() {
         await this.okButton.click();
     }
 
     //assertions for the confirmation component can be added here
+    @step('Verify Order Confirmation Details')
     async expectConfirmationDetails(amount: number, order: PlaceOrderData) {
         await expect(this.confirmationMessage).toBeVisible();
         await expect(this.details).toContainText(`Amount: ${amount} USD`);

@@ -2,6 +2,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { NavBar } from "./nav-bar";
 import type { UserCredentials } from "../../api/models";
 import { handleDialog } from "../../utils/dialog";
+import { step } from "../../utils/step";
 
 
 export class LoginComponent {
@@ -22,6 +23,7 @@ export class LoginComponent {
         this.loginButton = page.locator('button', { hasText: 'Log in' });
     }
 
+    @step((credentials: UserCredentials) => `Log In as User "${credentials.username}"`)
     async login(credentials: UserCredentials) {
         await this.usernameInput.fill(credentials.username);
         await this.passwordInput.fill(credentials.password);
@@ -29,6 +31,7 @@ export class LoginComponent {
     }
 
 
+    @step((credentials: UserCredentials) => `Verify Login Fails for User "${credentials.username}"`)
     async verifyLoginFailure(credentials: UserCredentials) {
         await this.usernameInput.fill(credentials.username);
         await this.passwordInput.fill(credentials.password);

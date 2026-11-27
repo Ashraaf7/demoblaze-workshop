@@ -1,4 +1,5 @@
 import type { APIResponse } from '@playwright/test';
+import { test } from '@playwright/test';
 
 export interface PlaceOrderData {
     name: string;
@@ -22,10 +23,12 @@ export interface ApiError {
 }
 
 export async function toResult<T>(response: APIResponse): Promise<APIResult<T>> {
-    const isJson = response.headers()['content-type']?.includes('application/json');
-    const body = isJson ? await response.json() : await response.text();
-    return {
-        response,
-        body
-    };
+    return test.step('Read API Response Body', async () => {
+        const isJson = response.headers()['content-type']?.includes('application/json');
+        const body = isJson ? await response.json() : await response.text();
+        return {
+            response,
+            body
+        };
+    });
 }

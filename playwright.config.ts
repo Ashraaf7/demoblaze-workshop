@@ -8,6 +8,7 @@ export default defineConfig({
   forbidOnly: env.isCI,
   /* Retry on CI only */
   retries: env.isCI ? 2 : 0,
+  globalSetup: './src/config/clear-allure-results.ts',
   /* Opt out of parallel tests on CI. */
   workers: env.isCI ? 4 : 3,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
@@ -20,7 +21,7 @@ export default defineConfig({
     baseURL: env.baseURL,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    actionTimeout: 15,
+    actionTimeout: 15_000,
     trace: 'on-first-retry',
   },
 

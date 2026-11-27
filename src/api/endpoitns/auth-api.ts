@@ -1,15 +1,18 @@
 import { ENDPOINTS } from './endpoits';
 import type { APIRequestContext } from '@playwright/test';
 import { ApiError, toResult, UserCredentials } from '../models';
+import { step, syncStep } from '../../utils/step';
 
 
 export class authApi {
     constructor(private readonly request: APIRequestContext) { }
 
+    @syncStep('Encode User Password')
     private static encodePassword(password: string): string {
         return Buffer.from(password).toString('base64');
     }
 
+    @syncStep('Prepare Authentication Payload')
     private static payloadCredentials(credentials: UserCredentials) {
         return {
             username: credentials.username,
@@ -19,6 +22,7 @@ export class authApi {
 
 
     //Sign up 
+    @step((credentials: UserCredentials) => `Register a New User "${credentials.username}"`)
     async signUp(credentials: UserCredentials) {
         return toResult<string | ApiError>(
             await this.request.post(ENDPOINTS.signup, {
@@ -29,6 +33,7 @@ export class authApi {
 
 
     //Login 
+    @step((credentials: UserCredentials) => `Authenticate User "${credentials.username}"`)
     async login(credentials: UserCredentials) {
         return toResult<string | ApiError>(
             await this.request.post(ENDPOINTS.login, {
@@ -40,9 +45,13 @@ export class authApi {
 
 
     //Extract token 
-    static extractToken(responseBody: string): string | null {
+    @syncStep('Extract Authentication Token')
+    static extractToken(responseBody: string | ApiError): string {
         //for example > "Auth_token: dkjfhdafaskhj32"
-        return responseBody.slice('Auth_token: '.length)
+        if (typeof responseBody !== 'string' || !responseBody.startsWith('Auth_token: ')) {
+            throw new Error('Response body is not a valid auth token string');
+        }
+        return responseBody.slice('Auth_token: '.length);
 
     }
 
