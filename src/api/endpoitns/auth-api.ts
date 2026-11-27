@@ -4,7 +4,7 @@ import { ApiError, toResult, UserCredentials } from '../models';
 
 
 export class authApi {
-    constructor(private request: APIRequestContext) { }
+    constructor(private readonly request: APIRequestContext) { }
 
     private static encodePassword(password: string): string {
         return Buffer.from(password).toString('base64');
