@@ -3,6 +3,7 @@ import { NavBar } from "./nav-bar";
 import type { UserCredentials } from "../../api/models";
 import { handleDialog } from "../../utils/dialog";
 import { step } from "../../utils/step";
+import { Logger } from "../../utils/logger";
 
 
 export class LoginComponent {
@@ -25,14 +26,18 @@ export class LoginComponent {
 
     @step((credentials: UserCredentials) => `Log In as User "${credentials.username}"`)
     async login(credentials: UserCredentials) {
+        Logger.info(`Logging in as user "${credentials.username}"`);
         await this.usernameInput.fill(credentials.username);
         await this.passwordInput.fill(credentials.password);
+        Logger.debug('Submitting the login form');
         await this.loginButton.click();
+        Logger.info(`Login form submitted for user "${credentials.username}"`);
     }
 
 
     @step((credentials: UserCredentials) => `Verify Login Fails for User "${credentials.username}"`)
     async verifyLoginFailure(credentials: UserCredentials) {
+        Logger.info(`Verifying that login is rejected for user "${credentials.username}"`);
         await this.usernameInput.fill(credentials.username);
         await this.passwordInput.fill(credentials.password);
         const dialogMessage = await handleDialog(this.page, async () => {

@@ -3,6 +3,7 @@ import { NavBar } from "./nav-bar";
 import type { UserCredentials } from "../../api/models";
 import { handleDialog } from "../../utils/dialog";
 import { step } from "../../utils/step";
+import { Logger } from "../../utils/logger";
 
 export class SignUpComponent {
 
@@ -25,8 +26,10 @@ export class SignUpComponent {
 
     @step((credentials: UserCredentials) => `Complete Sign Up for User "${credentials.username}"`)
     async signUp(credentials: UserCredentials) {
+        Logger.info(`Starting registration of new user "${credentials.username}"`);
         await this.usernameInput.fill(credentials.username);
         await this.passwordInput.fill(credentials.password);
+        Logger.debug('Submitting the sign up form');
         const dialogMessage = await handleDialog(this.page, async () => {
             await this.signUpButton.click();
         });
@@ -35,6 +38,7 @@ export class SignUpComponent {
 
     @step((credentials: UserCredentials) => `Verify Sign Up Fails for Existing User "${credentials.username}"`)
     async verifySignUpFailure(credentials: UserCredentials) {
+        Logger.info(`Verifying that sign up is rejected for existing user "${credentials.username}"`);
         await this.usernameInput.fill(credentials.username);
         await this.passwordInput.fill(credentials.password);
         const dialogMessage = await handleDialog(this.page, async () => {

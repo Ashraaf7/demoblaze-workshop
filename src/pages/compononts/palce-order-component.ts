@@ -4,6 +4,7 @@ import { handleDialog } from "../../utils/dialog";
 import type { PlaceOrderData } from "../../api/models";
 import { ConfirmationComponent } from "./confirmation-component";
 import { step } from "../../utils/step";
+import { Logger } from "../../utils/logger";
 
 export class PlaceOrderComponent {
 
@@ -37,13 +38,17 @@ export class PlaceOrderComponent {
     //actions for the place order component can be added here
     @step('Complete Purchase Order')
     async purchaseOrder(data: PlaceOrderData): Promise<ConfirmationComponent> {
+        Logger.info('Starting the purchase order');
+        Logger.debug('Filling in the purchase order details');
         await this.name.fill(data.name);
         await this.country.fill(data.country);
         await this.city.fill(data.city);
         await this.creditCard.fill(data.creditCard);
         await this.month.fill(data.month);
         await this.year.fill(data.year);
+        Logger.debug('Submitting the purchase order');
         await this.purchaseButton.click();
+        Logger.info('Purchase order submitted, confirmation is displayed');
         return new ConfirmationComponent(this.page);
     }
 
@@ -51,6 +56,7 @@ export class PlaceOrderComponent {
 
     @step('Verify Purchase Fails with Missing Details')
     async assertOrderFailure() {
+        Logger.info('Verifying that the purchase is rejected when required details are missing');
         const dialogMsg = await handleDialog(this.page,
             () => this.purchaseButton.click()
         );

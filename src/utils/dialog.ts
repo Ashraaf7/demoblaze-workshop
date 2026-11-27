@@ -1,4 +1,5 @@
 import { type Page, test } from "@playwright/test";
+import { Logger } from "./logger";
 
 
 export async function handleDialog(page: Page, action: () => Promise<void>) {
@@ -10,6 +11,7 @@ export async function handleDialog(page: Page, action: () => Promise<void>) {
         await action();
         const dialog = await dialogEvent;
 
+        Logger.debug(`Browser dialog accepted with message "${dialog.message()}"`);
         return dialog.message();
     });
 }

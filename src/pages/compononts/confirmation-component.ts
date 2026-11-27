@@ -3,6 +3,7 @@ import { NavBar } from "./nav-bar";
 import { handleDialog } from "../../utils/dialog";
 import type { PlaceOrderData } from "../../api/models";
 import { step } from "../../utils/step";
+import { Logger } from "../../utils/logger";
 
 export class ConfirmationComponent {
 
@@ -30,12 +31,14 @@ export class ConfirmationComponent {
     //actions for the confirmation component can be added here
     @step('Close Order Confirmation')
     async clickOkButton() {
+        Logger.info('Closing the order confirmation');
         await this.okButton.click();
     }
 
     //assertions for the confirmation component can be added here
     @step('Verify Order Confirmation Details')
     async expectConfirmationDetails(amount: number, order: PlaceOrderData) {
+        Logger.info(`Verifying the order confirmation details show amount "${amount} USD"`);
         await expect(this.confirmationMessage).toBeVisible();
         await expect(this.details).toContainText(`Amount: ${amount} USD`);
         await expect(this.details).toContainText(`Card Number: ${order.creditCard}`);
