@@ -3,8 +3,8 @@
 Branch: `feature/allure-3-poc`
 
 This branch uses Allure Report 3.33.0 as the only Allure setup. Playwright writes its
-results to `allure3-results`, and the Allure 3 CLI generates a single-file report in
-`allure3-report` whose entry file is named `allure3-report.html`.
+results to `allure-results`, and the Allure 3 CLI generates a single-file report in
+`allure-report` whose entry file is named `allure-report.html`.
 
 No test, page object, API, or fixture file was modified for the Allure 3 setup.
 
@@ -12,8 +12,8 @@ No test, page object, API, or fixture file was modified for the Allure 3 setup.
 
 ```powershell
 npm install
-npm test                 # run all tests -> ./allure3-results
-npm run report:allure    # generate ./allure3-report/allure3-report.html
+npm test                 # run all tests -> ./allure-results
+npm run report:allure    # generate ./allure-report/allure-report.html
 npm run open:allure      # open the report in the default browser
 ```
 
@@ -38,11 +38,11 @@ npm run clean
 ```ts
 reporter: [
   ['list'],
-  ['./src/reporter/allure-reporter.ts', { resultsDir: './allure3-results', suiteTitle: true }],
+  ['./src/reporter/allure-reporter.ts', { resultsDir: './allure-results', suiteTitle: true }],
 ],
 ```
 
-`src/config/clear-allure-results.ts` clears `allure3-results` at the start of every run,
+`src/config/clear-allure-results.ts` clears `allure-results` at the start of every run,
 so the report only contains the current execution.
 
 ### Allure 3
@@ -52,7 +52,7 @@ so the report only contains the current execution.
 ```js
 export default {
   name: "Demoblaze - Test Report",
-  output: "./allure3-report",
+  output: "./allure-report",
   plugins: {
     awesome: {
       options: {
@@ -75,13 +75,13 @@ Allure 3 hard-codes the single-file report entry as `index.html`
 (`@allurereport/plugin-awesome`), and its static server requires `index.html` when serving
 a directory. There is no native option to rename it.
 
-`scripts/finalize-allure3-report.mjs` runs after generation and renames
-`allure3-report/index.html` to `allure3-report/allure3-report.html`. It also refuses to
+`scripts/finalize-allure-report.mjs` runs after generation and renames
+`allure-report/index.html` to `allure-report/allure-report.html`. It also refuses to
 rename a report that references local assets, which protects against accidentally
 disabling `singleFile`.
 
 Because the report is self-contained, opening it directly through `file://` works. That
-is what `npm run open:allure` does. After the rename, `allure open ./allure3-report`
+is what `npm run open:allure` does. After the rename, `allure open ./allure-report`
 cannot serve the directory because it looks for `index.html`; use `npm run open:allure`
 instead.
 
@@ -89,12 +89,12 @@ instead.
 
 `.github/workflows/playwright.yml` installs the root dependencies with `npm ci`, runs
 Playwright, generates the Allure 3 report with `npm run report:allure`, and uploads the
-whole `allure3-report/` directory as the `allure-3-report` artifact.
+whole `allure-report/` directory as the `allure-report` artifact.
 
 ## Verification performed
 
 - `npm test`: **7/7 passed** (API, UI, integration).
-- `npm run report:allure`: success; produces `allure3-report.html`, `summary.json`, and
+- `npm run report:allure`: success; produces `allure-report.html`, `summary.json`, and
   `test-results.json`, with no `index.html` left behind.
 - Allure 3 report verified in a headless browser; step hierarchy was inspected in the
   result JSON:
@@ -131,8 +131,8 @@ whole `allure3-report/` directory as the `allure-3-report` artifact.
 
 - `playwright.config.ts` — test projects and Allure 3 results directory.
 - `src/reporter/allure-reporter.ts` — custom reporter with enriched step titles.
-- `src/config/clear-allure-results.ts` — clears `allure3-results` before a run.
+- `src/config/clear-allure-results.ts` — clears `allure-results` before a run.
 - `allurerc.mjs` — Allure 3 single-file report configuration.
-- `scripts/finalize-allure3-report.mjs` — renames the report entry.
-- `scripts/open-allure3-report.mjs` — opens the report through `file://`.
+- `scripts/finalize-allure-report.mjs` — renames the report entry.
+- `scripts/open-allure-report.mjs` — opens the report through `file://`.
 - `.github/workflows/playwright.yml` — CI generation and artifact upload.

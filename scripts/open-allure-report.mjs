@@ -10,7 +10,7 @@ import { pathToFileURL } from "node:url";
  * directory when `index.html` exists (see @allurereport/static-server). The
  * single-file report is fully self-contained, so opening it via file:// works.
  */
-const entry = resolve(process.cwd(), "allure3-report", "allure3-report.html");
+const entry = resolve(process.cwd(), "allure-report", "allure-report.html");
 
 if (!existsSync(entry)) {
     throw new Error(`Allure 3 report not found: ${entry}. Run "npm run report:allure" first.`);
@@ -27,4 +27,4 @@ const [command, args] =
 const child = spawn(command, args, { detached: true, stdio: "ignore" });
 child.unref();
 
-console.log(`[allure3] Opening ${url}`);
+console.log(`[allure] Opening ${url}`);

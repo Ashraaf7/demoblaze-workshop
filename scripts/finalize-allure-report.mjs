@@ -7,9 +7,9 @@ import { join, resolve } from "node:path";
  * and exposes no option to change it. This post-generation step gives the report
  * a distinct, predictable entry file while keeping it self-contained.
  */
-const ENTRY_FILE = "allure3-report.html";
+const ENTRY_FILE = `allure-report_${Date.now()}.html`;
 
-const reportDir = resolve(process.cwd(), "allure3-report");
+const reportDir = resolve(process.cwd(), "allure-report");
 const source = join(reportDir, "index.html");
 const target = join(reportDir, ENTRY_FILE);
 
@@ -31,4 +31,4 @@ if (existsSync(target)) {
 }
 
 renameSync(source, target);
-console.log(`[allure3] Renamed report entry: ${source} -> ${target}`);
+console.log(`[allure] Renamed report entry: ${source} -> ${target}`);

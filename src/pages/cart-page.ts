@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from "@playwright/test";
 import { NavBar } from "./compononts/nav-bar";
 import { handleDialog } from "../utils/dialog";
 import { PlaceOrderComponent } from "./compononts/palce-order-component";
-import { step, syncStep } from "../utils/step";
+import { step } from "../utils/step";
 import { Logger } from "../utils/logger";
 
 
@@ -27,7 +27,7 @@ export class CartPage {
     }
 
     //Dynamic Locators for cart items can be added here
-    @syncStep((title: string) => `Resolve Cart Item Row "${title}"`)
+    @step((title: string) => `Resolve Cart Item Row "${title}"`)
     cartItemRowByTitle(title: string): Locator {
         Logger.debug(`Resolving the cart row locator for product "${title}"`);
         return this.cartItemsRows.filter({ has: this.page.getByRole('cell', { name: title }) });

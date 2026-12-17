@@ -11,7 +11,7 @@ type StepParams = NonNullable<TestStep['params']>;
  *
  *   reporter: [
  *     ['list'],
- *     ['./src/reporter/allure-reporter.ts', { resultsDir: 'allure3-results', suiteTitle: true }],
+ *     ['./src/reporter/allure-reporter.ts', { resultsDir: 'allure-results', suiteTitle: true }],
  *   ]
  */
 

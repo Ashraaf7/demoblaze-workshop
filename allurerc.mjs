@@ -1,17 +1,19 @@
-/**
- * Allure 3 configuration, read by the Allure CLI from the project root.
- *
- * Exported as a plain object so the config has no runtime dependency on the CLI package.
- */
+const now = new Date();
+const reportTitle = `Demoblaze - Test Report - ${now.toISOString()}`;
+
 export default {
-  name: "Demoblaze - Test Report",
-  output: "./allure3-report",
+  name: reportTitle,
+  historyPath: "./allure-history/summary.json",
+  appendHistory: true,
+  output: "./allure-report",
+  open: true, // Let your finalize script rename & open the single file
   plugins: {
     awesome: {
       options: {
-        reportName: "Demoblaze - Test Report",
+        reportName: reportTitle,
         singleFile: true,
         reportLanguage: "en",
+        groupBy: ["parentSuite", "suite", "subSuite"],
       },
     },
   },

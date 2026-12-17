@@ -9,10 +9,10 @@
     "test:api": "playwright test --grep @api",
     "test:smoke": "playwright test --grep @smoke",
     "test:integration": "playwright test --grep @integration",
-    "report:allure": "allure generate ./allure3-results --output ./allure3-report --clean && node ./scripts/finalize-allure3-report.mjs",
-    "report:allure:open": "npm run report:allure && npm run open:allure",
-    "open:allure": "node ./scripts/open-allure3-report.mjs",
-    "clean": "node -e \"require('fs').rmSync('allure3-results', { recursive: true, force: true }); require('fs').rmSync('allure3-report', { recursive: true, force: true });\""
+    "report:allure": "allure generate ./allure-results --output ./allure-report --clean",
+    "report:allure:open": "npm run report:allure ",
+    "open:allure": "node ./scripts/open-allure-report.mjs",
+    "clean": "node -e \"require('fs').rmSync('allure-results', { recursive: true, force: true }); require('fs').rmSync('allure-report', { recursive: true, force: true });\""
   },
   "keywords": [],
   "author": "",

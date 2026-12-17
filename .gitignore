@@ -7,5 +7,5 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 /logs/
-/allure3-results/
-/allure3-report/
+/allure-results/
+/allure-report/
