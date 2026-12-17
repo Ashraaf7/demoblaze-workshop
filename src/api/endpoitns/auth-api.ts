@@ -1,19 +1,19 @@
 import { ENDPOINTS } from './endpoits';
 import type { APIRequestContext } from '@playwright/test';
 import { ApiError, toResult, UserCredentials } from '../models';
-import { step, syncStep } from '../../utils/step';
+import { step } from '../../utils/step';
 import { Logger } from '../../utils/logger';
 
 
 export class authApi {
     constructor(private readonly request: APIRequestContext) { }
 
-    @syncStep('Encode User Password')
+    @step('Encode User Password')
     private static encodePassword(password: string): string {
         return Buffer.from(password).toString('base64');
     }
 
-    @syncStep('Prepare Authentication Payload')
+    @step('Prepare Authentication Payload')
     private static payloadCredentials(credentials: UserCredentials) {
         return {
             username: credentials.username,
@@ -50,7 +50,7 @@ export class authApi {
 
 
     //Extract token 
-    @syncStep('Extract Authentication Token')
+    @step('Extract Authentication Token')
     static extractToken(responseBody: string | ApiError): string {
         //for example > "Auth_token: dkjfhdafaskhj32"
         if (typeof responseBody !== 'string' || !responseBody.startsWith('Auth_token: ')) {

@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test";
 import { NavBar } from "./compononts/nav-bar";
-import { step, syncStep } from "../utils/step";
+import { step } from "../utils/step";
 import { Logger } from "../utils/logger";
 
 export class HomePage {
@@ -30,7 +30,7 @@ export class HomePage {
         Logger.info('Navigating to the Home page');
         await this.page.goto('/index.html');
     }
-    @syncStep((title: string) => `Resolve Product Card "${title}"`)
+    @step((title: string) => `Resolve Product Card "${title}"`)
     productCardDynamic(title: string) {
         Logger.debug(`Resolving product card locator for product "${title}"`);
         return this.productCard.filter({ has: this.page.getByRole('link', { name: title }) });
